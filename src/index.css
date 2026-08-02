@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-cream font-body text-ink antialiased;
+  }
+  /* देवनागरीसाठी जास्त line-height लागते */
+  :lang(mr), .mr {
+    line-height: 1.75;
+  }
+  h1, h2, h3 {
+    line-height: 1.25;
+  }
+  ::selection {
+    @apply bg-maroon text-cream;
+  }
+  :focus-visible {
+    outline: 2px solid #d4a24c;
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .rv {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .rv-in { opacity: 1; transform: none; }
+
+  /* सोनेरी नक्षीकाम — भारतीय संस्थात्मक सजावट */
+  .weave {
+    background-image:
+      linear-gradient(45deg, rgba(212, 162, 76, 0.07) 25%, transparent 25%, transparent 75%, rgba(212, 162, 76, 0.07) 75%),
+      linear-gradient(45deg, rgba(212, 162, 76, 0.07) 25%, transparent 25%, transparent 75%, rgba(212, 162, 76, 0.07) 75%);
+    background-size: 22px 22px;
+    background-position: 0 0, 11px 11px;
+  }
+  .grain {
+    background-image: radial-gradient(rgba(28, 21, 18, 0.06) 0.5px, transparent 0.5px);
+    background-size: 4px 4px;
+  }
+  .rays {
+    background-image: repeating-conic-gradient(from 0deg at 50% 100%,
+      rgba(212, 162, 76, 0.09) 0deg 5deg, transparent 5deg 12deg);
+  }
+
+  .lift {
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.4s ease;
+  }
+  .lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 45px -22px rgba(28, 21, 18, 0.45);
+  }
+
+  .frame img { transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
+  .frame:hover img { transform: scale(1.06); }
+
+  .cap-in { opacity: 0; transform: translate3d(0, 10px, 0); transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+  .frame:hover .cap-in { opacity: 1; transform: none; }
+
+  .underline-sweep { position: relative; }
+  .underline-sweep::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -6px;
+    height: 2px; width: 100%;
+    background: #d4a24c;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .underline-sweep:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  .perforation {
+    background-image: radial-gradient(circle at 5px 50%, transparent 4.5px, currentColor 5px);
+    background-size: 12px 12px;
+    background-repeat: repeat-x;
+  }
+
+  .no-sb::-webkit-scrollbar { display: none; }
+  .no-sb { scrollbar-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rv { transition: none; opacity: 1; transform: none; }
+  .lift:hover { transform: none; }
+  .animate-marquee { animation: none; }
+  .frame img { transition: none; }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+}
